@@ -42,9 +42,8 @@ join_results = {}
 # ==================================================
 
 def match_key(column):
-    # Extra cleanup for the FDA join only: CMS and FDA spell some
-    # drug names differently (e.g. "OXYCODONE HCL" vs
-    # "OXYCODONE HYDROCHLORIDE", "A/B" vs "A AND B")
+    # Extra cleanup for the FDA join only, CMS and FDA spell some
+    # drug names differently
     key = F.regexp_replace(column, "/", " AND ")
     key = F.regexp_replace(key, "[^A-Z0-9 ]", " ")
     key = F.regexp_replace(key, "\\bHCL\\b", "HYDROCHLORIDE")
@@ -69,9 +68,7 @@ def sql_count(query):
 # ==================================================
 # PRESCRIBER CLAIMS
 # ==================================================
-# The silver prescriber table has tens of millions of rows. Aggregate it
-# once to one row per state, specialty, year and drug, then reuse that
-# smaller table for every join and gold table below.
+# Aggregate the large prescriber table once, then reuse it for every join
 
 prescriber_claims = (
     spark.table("glue.silver.part_d_prescribers")
@@ -113,9 +110,9 @@ drugs = (
 # ==================================================
 # JOIN 1: DRUGS -> OPENFDA LABELS
 # ==================================================
-# Match on brand name and on generic name. A drug has a boxed warning if
-# ANY label it matches has one. Drugs that match no label are "unknown",
-# not "no".
+#match on brand name and on generic name. A drug has a boxed warning if
+#any label it matches has one. Drugs that match no label are "unknown",
+# not "no"
 
 labels = (
     spark.table("glue.silver.fda_drug_labels")
@@ -125,7 +122,7 @@ labels = (
     )
 )
 
-# One row per FDA brand name: number of labels, and whether any is boxed
+#one row per FDA brand name: number of labels, and whether any is boxed
 fda_by_brand = (
     spark.table("glue.silver.fda_brand_names")
     .join(labels, "label_id")
@@ -136,7 +133,7 @@ fda_by_brand = (
     )
 )
 
-# One row per FDA generic name: number of labels, and whether any is boxed
+# one row per FDA generic name: number of labels, and whether any is boxed
 fda_by_generic = (
     spark.table("glue.silver.fda_generic_names")
     .join(labels, "label_id")
@@ -173,8 +170,8 @@ drugs = (
 # ==================================================
 # JOIN 2: DRUGS -> NATIONAL SPENDING
 # ==================================================
-# Use only the "Overall" row for each drug (all manufacturers combined).
-# The per-manufacturer rows would double count.
+#use only the "Overall" row for each drug (all manufacturers combined).
+#the per-manufacturer rows would double count.
 
 spending = (
     spark.table("glue.silver.part_d_spending")
