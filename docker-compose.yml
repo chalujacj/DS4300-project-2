@@ -6,6 +6,8 @@ services:
       - "27017:27017"
     volumes:
       - mongo_data:/data/db
+    networks:
+      - lakehouse_net
 
   postgres:
     image: postgres:17
@@ -19,7 +21,27 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
       - ./data:/datasets:ro
+    networks:
+      - lakehouse_net
+
+  floci:
+    image: floci/floci:nightly-11152026
+    container_name: healthcare-floci
+    networks:
+      - lakehouse_net
+    ports:
+      - "4566:4566"
+    environment:
+      - FLOCI_STORAGE_MODE=hybrid
+      - FLOCI_SERVICES_UI_ENABLED=true
+      - FLOCI_DEFAULT_ACCOUNT_ID=000000000000
+      - AWS_DEFAULT_REGION=us-east-1
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
 
 volumes:
   mongo_data:
   postgres_data:
+
+networks:
+  lakehouse_net:

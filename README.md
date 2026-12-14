@@ -4,11 +4,13 @@
 
 This project develops an ELT pipeline using Medicare Part D prescribing data, Medicare Part D spending data, and openFDA drug labels. Our goal is to analyze prescribing patterns and spending trends for drugs with FDA boxed warnings from 2020 to 2024.
 
+To manage computational resources while maintaining five years of historical data, the prescriber analysis focuses on the 10 states with the highest total reported Medicare Part D claims during this period. The national spending and openFDA drug labeling datasets remain complete.
+
 ## Business Questions
 
-1. From 2020 to 2024, which states saw the biggest increase in the share of boxed-warning drug claims for drugs whose national spending per dosage unit rose by at least 10%?
+1. Among the 10 states with the most Medicare Part D claims from 2020 to 2024, which states saw the biggest increase in the share of boxed-warning drug claims for drugs whose national spending per dose rose by at least 10%?
 
-2. Among the 10 boxed-warning drugs with the most Medicare Part D claims from 2020 to 2024, which had the biggest increases in national average spending per claim, and which provider specialties accounted for the most claims for those drugs?
+2. Among the 10 boxed-warning drugs with the most Medicare Part D claims in the selected states from 2020 to 2024, which had the biggest increases in national average spending per claim, and which provider specialties accounted for the most claims for those drugs?
 
 ## Data Sources
 
