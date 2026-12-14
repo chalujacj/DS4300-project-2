@@ -51,7 +51,7 @@ PostgreSQL is used for the two CMS datasets because of their structured CSV form
    - `data/fda/`
 3. Start the source systems using `docker compose up -d`.
 4. Execute the SQL loading scripts to populate the PostgreSQL tables.
-5. Install the Python dependencies using `python -m pip install pymongo ijson`.
+5. Install the Python dependencies using `python -m pip install pymongo ijson boto3 "psycopg[binary]"`.
 6. Run `python load_data.py` to populate the MongoDB collection.
 
 The datasets are excluded from the Git repository due to their size.
