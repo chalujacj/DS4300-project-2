@@ -20,9 +20,9 @@ This project develops an ELT pipeline using Medicare Part D prescribing data, Me
 
 Download links:
 
-- [Medicare Part D Prescribers by Provider and Drug](https://data.cms.gov/provider-summary-by-type-of-service/medicare-part-d-prescribers/medicare-part-d-prescribers-by-provider-and-drug)
-- [Medicare Part D Spending by Drug](https://data.cms.gov/summary-statistics-on-use-and-payments/medicare-medicaid-spending-by-drug/medicare-part-d-spending-by-drug)
-- [openFDA Drug Labels](https://open.fda.gov/apis/drug/label/download/)
+- [Medicare Part D Prescribers by Provider and Drug](https://data.cms.gov/provider-summary-by-type-of-service/medicare-part-d-prescribers/medicare-part-d-prescribers-by-provider-and-drug) (5 csv files)
+- [Medicare Part D Spending by Drug](https://data.cms.gov/summary-statistics-on-use-and-payments/medicare-medicaid-spending-by-drug/medicare-part-d-spending-by-drug) (1 csv file)
+- [openFDA Drug Labels](https://open.fda.gov/apis/drug/label/download/) (14 json files)
 
 ## Source Systems
 
