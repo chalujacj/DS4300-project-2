@@ -20,8 +20,10 @@ To manage computational resources while maintaining five years of historical dat
 | Medicare Part D Spending by Drug (2020–2024) | CMS | PostgreSQL |
 | openFDA Drug Labels | FDA | MongoDB |
 
-Download links:
+Download Folder:
+- [DS4300 project 2 datasets](https://drive.google.com/drive/folders/1RQBCITzuIfZQ_KWpLVxcgZ5WAePmzs0s?usp=drive_link)
 
+Dataset Links:
 - [Medicare Part D Prescribers by Provider and Drug](https://data.cms.gov/provider-summary-by-type-of-service/medicare-part-d-prescribers/medicare-part-d-prescribers-by-provider-and-drug) (5 csv files)
 - [Medicare Part D Spending by Drug](https://data.cms.gov/summary-statistics-on-use-and-payments/medicare-medicaid-spending-by-drug/medicare-part-d-spending-by-drug) (1 csv file)
 - [openFDA Drug Labels](https://open.fda.gov/apis/drug/label/download/) (14 json files)
