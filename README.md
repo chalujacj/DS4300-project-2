@@ -50,7 +50,15 @@ PostgreSQL is used for the two CMS datasets because of their structured CSV form
    - `data/spending/`
    - `data/fda/`
 3. Start the source systems using `docker compose up -d`.
-4. Execute the SQL loading scripts to populate the PostgreSQL tables.
+4. Execute the SQL loading scripts, load FDA documents, and select the top 10 states.
+   - Replace 2020 with the corresponding year for prescriber scripts:
+   `Get-Content -Raw load/load_2020.sql | docker compose exec -T postgres psql -U healthcare -d healthcare -v ON_ERROR_STOP=1`
+   - Spending script:
+   `Get-Content -Raw load/load_spending.sql | docker compose exec -T postgres psql -U healthcare -d healthcare -v ON_ERROR_STOP=1`
+   - OpenFDA script:
+   `python load/load_data.py`
+   - Top 10 states with the most Medicare Part D claims script:
+   `Get-Content -Raw load/select_top_states.sql | docker compose exec -T postgres psql -U healthcare -d healthcare -v ON_ERROR_STOP=1`
 5. Install the Python dependencies using `python -m pip install pymongo ijson boto3 "psycopg[binary]"`.
 6. Run `python load_data.py` to populate the MongoDB collection.
 
@@ -58,8 +66,18 @@ The datasets are excluded from the Git repository due to their size.
 
 ## Extract and Load into the Bronze layer
 
-- Run extract_bronze.py to automatically generate a manifest.json file for each dataset.
+- Run `python extract_bronze.py` to automatically generate a manifest.json file for each dataset.
 - Navigate to the healthcare-lakehouse S3 bucket in the Floci UI.
-- Locate each manifest under raw/<dataset>/<date_loaded>/.
+- Locate each manifest under `raw/<dataset>/<date_loaded>/`.
 - Review the source system, extraction timestamp, filenames, and row counts.
 - Verify that counts_match is true for all three datasets.
+
+## Data Cleaning (Silver Layer)
+
+- Build and start the Spark container using:
+   `docker compose up -d --build spark-iceberg`
+- Execute the Bronze-to-Silver transformation:
+   `docker compose exec spark-iceberg spark-submit --master "local[4]" --driver-memory 6g /home/iceberg/jobs/bronze_to_silver.py`
+- Review the cleaned Iceberg tables in the `silver` Glue namespace.
+- Locate `silver/validation_manifest.json` in the `healthcare-lakehouse` S3 bucket.
+- Review the Bronze and Silver record counts, duplicates removed, and FDA child table counts.
