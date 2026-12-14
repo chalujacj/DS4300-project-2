@@ -55,3 +55,11 @@ PostgreSQL is used for the two CMS datasets because of their structured CSV form
 6. Run `python load_data.py` to populate the MongoDB collection.
 
 The datasets are excluded from the Git repository due to their size.
+
+## Extract and Load into the Bronze layer
+
+- Run extract_bronze.py to automatically generate a manifest.json file for each dataset.
+- Navigate to the healthcare-lakehouse S3 bucket in the Floci UI.
+- Locate each manifest under raw/<dataset>/<date_loaded>/.
+- Review the source system, extraction timestamp, filenames, and row counts.
+- Verify that counts_match is true for all three datasets.
