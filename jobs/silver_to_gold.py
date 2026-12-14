@@ -42,8 +42,8 @@ join_results = {}
 # ==================================================
 
 def match_key(column):
-    # Extra cleanup for the FDA join only, CMS and FDA spell some
-    # drug names differently
+    #extra cleanup for the FDA join only, CMS and FDA spell some
+    #drug names differently
     key = F.regexp_replace(column, "/", " AND ")
     key = F.regexp_replace(key, "[^A-Z0-9 ]", " ")
     key = F.regexp_replace(key, "\\bHCL\\b", "HYDROCHLORIDE")
@@ -68,7 +68,7 @@ def sql_count(query):
 # ==================================================
 # PRESCRIBER CLAIMS
 # ==================================================
-# Aggregate the large prescriber table once, then reuse it for every join
+#aggregate the large prescriber table once, then reuse it for every join
 
 prescriber_claims = (
     spark.table("glue.silver.part_d_prescribers")
@@ -91,7 +91,7 @@ prescriber_claims = (
     .cache()
 )
 
-# One row per drug, with its total claims in the selected states
+#one row per drug, with its total claims in the selected states
 drugs = (
     prescriber_claims
     .filter(
@@ -112,7 +112,7 @@ drugs = (
 # ==================================================
 #match on brand name and on generic name. A drug has a boxed warning if
 #any label it matches has one. Drugs that match no label are "unknown",
-# not "no"
+#not "no"
 
 labels = (
     spark.table("glue.silver.fda_drug_labels")
@@ -133,7 +133,7 @@ fda_by_brand = (
     )
 )
 
-# one row per FDA generic name: number of labels, and whether any is boxed
+#one row per FDA generic name: number of labels, and whether any is boxed
 fda_by_generic = (
     spark.table("glue.silver.fda_generic_names")
     .join(labels, "label_id")
@@ -179,7 +179,7 @@ spending = (
     .filter(F.col("year").isin(2020, 2024))
 )
 
-# One row per drug, with 2020 and 2024 side by side
+#one row per drug, with 2020 and 2024 side by side
 spending_by_drug = (
     spending
     .groupBy(*drug_keys)
@@ -209,7 +209,7 @@ drug_summary = (
         "is_boxed",
         F.col("boxed_warning_status") == "yes"
     )
-    # Q1: boxed-warning drugs whose spending per dose rose at least 10%
+    #Q1: boxed-warning drugs whose spending per dose rose at least 10%
     .withColumn(
         "qualifies_q1",
         F.col("is_boxed")
@@ -306,9 +306,9 @@ write_iceberg(state_boxed_share, "state_boxed_share")
 # GOLD TABLE FOR Q2: SPECIALTY CLAIMS FOR THE TOP 10
 # BOXED-WARNING DRUGS
 # ==================================================
-# Top 10 by claims in the selected states, 2020-2024. Only drugs with
-# spending per claim in both 2020 and 2024 can be compared, so only
-# those are eligible.
+#top 10 by claims in the selected states, 2020-2024, only drugs with
+#spending per claim in both 2020 and 2024 can be compared, so only
+#those are eligible.
 
 top_drugs = (
     drug_summary
