@@ -40,27 +40,6 @@ PostgreSQL is used for the two CMS datasets because of their structured CSV form
 | Part D Spending | 14,536 |
 | openFDA Drug Labels | 265,657 |
 
-## Pipeline Architecture
-
-The pipeline follows the Medallion Architecture:
-
-- **Bronze:** Extract raw records from PostgreSQL and MongoDB and store them in Amazon S3.
-- **Silver:** Use Apache Spark to clean the datasets, define data types, normalize join keys, flatten nested JSON fields, and write Iceberg tables.
-- **Gold:** Integrate the three datasets and create curated Iceberg tables to answer the business questions.
-- **Serving:** Register the curated tables in AWS Glue and query them using Amazon Athena.
-
-## Technologies
-
-- Docker Compose
-- PostgreSQL
-- MongoDB
-- Python
-- Amazon S3
-- Apache Spark
-- Apache Iceberg
-- AWS Glue
-- Amazon Athena
-
 ## Setup
 
 1. Clone the repository.
@@ -74,13 +53,3 @@ The pipeline follows the Medallion Architecture:
 6. Run `python load_data.py` to populate the MongoDB collection.
 
 The datasets are excluded from the Git repository due to their size.
-
-## Project Status
-
-- [x] Step 1 — Plan
-- [x] Step 2 — Set up Source Systems
-- [ ] Step 3 — Extract and Load into Bronze
-- [ ] Step 4 — Data Cleaning
-- [ ] Step 5 — Data Integration
-- [ ] Step 6 — Validation
-- [ ] Step 7 — Serve via Athena
