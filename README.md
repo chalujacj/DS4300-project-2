@@ -112,3 +112,14 @@ The datasets are excluded from the Git repository due to their size.
    `docker compose exec -T postgres psql -U healthcare -d healthcare -c "SELECT * FROM part_d_prescribers_top10 WHERE prscrbr_npi::text = '<NPI>' AND upper(brnd_name) = 'ELIQUIS' AND year::text = '2024';"`
    - MongoDB:
    `docker compose exec mongodb mongosh healthcare --quiet --eval 'db.fda_drug_labels.findOne({id: "<LABEL_ID>"})'`
+
+   ## Serving with Athena
+
+- The gold tables are registered in the Glue Data Catalog (`gold` database) automatically when `silver_to_gold.py` writes them, so Athena can query them with no extra setup.
+- Create the Athena views and print the answers to both business questions:
+   `docker compose exec spark-iceberg python /home/iceberg/jobs/athena_views.py`
+- Review the three views in the `gold` database:
+   - `v_q1_state_share_change`: each state's share of claims for qualifying boxed-warning drugs in 2020 and 2024, and the change in percentage points (Business Question 1)
+   - `v_q2_top10_spend_change`: the top 10 boxed-warning drugs and their percent change in national spending per claim from 2020 to 2024 (Business Question 2)
+   - `v_q2_top_specialties`: the three provider specialties with the most claims for each of the top 10 drugs (Business Question 2)
+- If Athena cannot create a view, the script saves the query as an Athena named query instead and runs it directly.
