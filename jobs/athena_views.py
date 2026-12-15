@@ -51,18 +51,25 @@ views = {
     #Q1: change in each state's share of claims for qualifying
     #boxed-warning drugs, 2020 to 2024
     "v_q1_state_share_change": """
+        WITH annual_shares AS (
+            SELECT
+                state,
+                year,
+                1.0 * qualifying_claims /
+                    NULLIF(boxed_claims, 0) AS share
+            FROM state_boxed_share
+        )
         SELECT
             state,
-            max(CASE WHEN year = 2020 THEN qualifying_share END) AS share_2020,
-            max(CASE WHEN year = 2024 THEN qualifying_share END) AS share_2024,
+            MAX(CASE WHEN year = 2020 THEN share END) AS share_2020,
+            MAX(CASE WHEN year = 2024 THEN share END) AS share_2024,
             100 * (
-                max(CASE WHEN year = 2024 THEN qualifying_share END)
-                - max(CASE WHEN year = 2020 THEN qualifying_share END)
+                MAX(CASE WHEN year = 2024 THEN share END)
+                - MAX(CASE WHEN year = 2020 THEN share END)
             ) AS change_percentage_points
-        FROM state_boxed_share
+        FROM annual_shares
         GROUP BY state
     """,
-
     #Q2 part 1: top 10 boxed-warning drugs and their change in
     #national spending per claim, 2020 to 2024
     "v_q2_top10_spend_change": """

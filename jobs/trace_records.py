@@ -8,6 +8,8 @@ from pyspark.sql import functions as F
 #drug to trace
 BRAND = "ELIQUIS"
 YEAR = 2024
+NPI = "1003000530"
+LABEL_ID = "76e8efee-ea1e-460e-8027-443facf02ee9"
 
 # ==================================================
 # SPARK AND S3 CONFIGURATION
@@ -71,9 +73,11 @@ def show(title, df):
 #picking the prescriber with the most claims for the drug in that year
 silver_claim = (
     spark.table("glue.silver.part_d_prescribers")
-    .filter((F.col("brand_key") == BRAND) & (F.col("year") == YEAR))
-    .orderBy(F.col("tot_clms").desc())
-    .limit(1)
+    .filter(
+        (F.col("prscrbr_npi") == NPI)
+        & (F.col("brand_key") == BRAND)
+        & (F.col("year") == YEAR)
+    )
     .first()
 )
 
@@ -166,11 +170,8 @@ show(
 
 #pick one label with this brand name (a boxed one if there is one)
 label = (
-    spark.table("glue.silver.fda_brand_names")
-    .filter(F.col("brand_key") == BRAND)
-    .join(spark.table("glue.silver.fda_drug_labels"), "label_id")
-    .orderBy(F.col("has_boxed_warning").desc(), "label_id")
-    .limit(1)
+    spark.table("glue.silver.fda_drug_labels")
+    .filter(F.col("label_id") == LABEL_ID)
     .first()
 )
 
